@@ -1,0 +1,58 @@
+{
+  "buildCommand" : {
+    "command" : "build",
+    "skipDependencies" : false,
+    "style" : "buildAndRun"
+  },
+  "configuredTargets" : [
+    {
+      "guid" : "6d8db809579e4f868e2cc2bd36d1834784e07657886437745b23bb4f5ae23290"
+    }
+  ],
+  "containerPath" : "/Users/dale8nson/dev/ttf2woff/ttf2woff.xcodeproj",
+  "continueBuildingAfterErrors" : false,
+  "dependencyScope" : "workspace",
+  "enableIndexBuildArena" : false,
+  "hideShellScriptEnvironment" : false,
+  "parameters" : {
+    "action" : "build",
+    "activeArchitecture" : "arm64",
+    "activeRunDestination" : {
+      "disableOnlyActiveArch" : false,
+      "platform" : "macosx",
+      "sdk" : "macosx15.2",
+      "sdkVariant" : "macos",
+      "supportedArchitectures" : [
+        "arm64e",
+        "arm64",
+        "x86_64"
+      ],
+      "targetArchitecture" : "arm64"
+    },
+    "arenaInfo" : {
+      "buildIntermediatesPath" : "/Users/dale8nson/dev/ttf2woff/Build/Intermediates.noindex",
+      "buildProductsPath" : "/Users/dale8nson/dev/ttf2woff/Build",
+      "derivedDataPath" : "/Users/dale8nson/Library/Developer/Xcode/DerivedData",
+      "indexDataStoreFolderPath" : "/Users/dale8nson/Library/Developer/Xcode/DerivedData/ttf2woff-gizikucgcfhuvcabgnnzbvybcekl/Index.noindex/DataStore",
+      "indexEnableDataStore" : true,
+      "indexPCHPath" : "/Users/dale8nson/Library/Developer/Xcode/DerivedData/ttf2woff-gizikucgcfhuvcabgnnzbvybcekl/Index.noindex/PrecompiledHeaders",
+      "pchPath" : "/Users/dale8nson/dev/ttf2woff/Build/Intermediates.noindex/PrecompiledHeaders"
+    },
+    "configurationName" : "Debug",
+    "overrides" : {
+      "synthesized" : {
+        "table" : {
+          "ENABLE_PREVIEWS" : "NO",
+          "ENABLE_XOJIT_PREVIEWS" : "YES",
+          "ONLY_ACTIVE_ARCH" : "YES"
+        }
+      }
+    }
+  },
+  "schemeCommand" : "launch",
+  "showNonLoggedProgress" : true,
+  "useDryRun" : false,
+  "useImplicitDependencies" : true,
+  "useLegacyBuildLocations" : false,
+  "useParallelTargets" : true
+}

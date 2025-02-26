@@ -6,6 +6,10 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		1FD10A6F2D6DDF9200C3DDDB /* libwoff2enc.1.0.2.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = 1FD10A6E2D6DDF9200C3DDDB /* libwoff2enc.1.0.2.dylib */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXCopyFilesBuildPhase section */
 		1FD10A612D6DDEB800C3DDDB /* CopyFiles */ = {
 			isa = PBXCopyFilesBuildPhase;
@@ -20,6 +24,7 @@
 
 /* Begin PBXFileReference section */
 		1FD10A632D6DDEB800C3DDDB /* ttf2woff */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = ttf2woff; sourceTree = BUILT_PRODUCTS_DIR; };
+		1FD10A6E2D6DDF9200C3DDDB /* libwoff2enc.1.0.2.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = libwoff2enc.1.0.2.dylib; path = ../../../../opt/homebrew/Cellar/woff2/1.0.2/lib/libwoff2enc.1.0.2.dylib; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -35,6 +40,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				1FD10A6F2D6DDF9200C3DDDB /* libwoff2enc.1.0.2.dylib in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -45,6 +51,7 @@
 			isa = PBXGroup;
 			children = (
 				1FD10A652D6DDEB800C3DDDB /* ttf2woff */,
+				1FD10A6D2D6DDF9200C3DDDB /* Frameworks */,
 				1FD10A642D6DDEB800C3DDDB /* Products */,
 			);
 			sourceTree = "<group>";
@@ -55,6 +62,14 @@
 				1FD10A632D6DDEB800C3DDDB /* ttf2woff */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		1FD10A6D2D6DDF9200C3DDDB /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				1FD10A6E2D6DDF9200C3DDDB /* libwoff2enc.1.0.2.dylib */,
+			);
+			name = Frameworks;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -245,6 +260,14 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
+				LIBRARY_SEARCH_PATHS = (
+					"$(inherited)",
+					/opt/homebrew/Cellar/woff2/1.0.2/lib,
+				);
+				OTHER_CFLAGS = (
+					"-I/opt/homebrew/include",
+					"-L/opt/homebrew/lib",
+				);
 				PRODUCT_NAME = "$(TARGET_NAME)";
 			};
 			name = Debug;
@@ -253,6 +276,14 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
+				LIBRARY_SEARCH_PATHS = (
+					"$(inherited)",
+					/opt/homebrew/Cellar/woff2/1.0.2/lib,
+				);
+				OTHER_CFLAGS = (
+					"-I/opt/homebrew/include",
+					"-L/opt/homebrew/lib",
+				);
 				PRODUCT_NAME = "$(TARGET_NAME)";
 			};
 			name = Release;
