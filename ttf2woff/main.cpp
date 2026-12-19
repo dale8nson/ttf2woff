@@ -10,6 +10,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <sys/stat.h>
 #include <woff2/encode.h>
 
 void re_err(const char *pre, int err_no, regex_t *re) {
@@ -117,18 +118,24 @@ int main(int argc, const char *argv[]) {
           printf("%s\n", strerror(errno));
           return errno;
         }
+        
+        struct stat *st = (struct stat *) malloc(sizeof(struct stat));
+        stat(path, st);
+        size_t sz = st->st_size;
+        free(st);
 
-        size_t sz = 0;
-        while (!feof(f)) {
-          getc(f);
-          ++sz;
-        }
-        rewind(f);
+//        size_t sz = 0;
+//        while (!feof(f)) {
+//          getc(f);
+//          sz++;
+//        }
+//        rewind(f);
+        
         size_t woff_sz = woff2::MaxWOFF2CompressedSize(f->_p, sz);
         unsigned char *src_buf = (unsigned char *) malloc(sizeof(unsigned char) * sz);
         size_t i;
         for (i = 0; !feof(f); ++i) {src_buf[i] = (unsigned char) getc(f); }
-        uint8_t *dst_buf = (unsigned char *) malloc(sizeof(unsigned char) * sz);
+        uint8_t *dst_buf = (unsigned char *) calloc(woff_sz, sizeof(unsigned char));
         
         woff2::ConvertTTFToWOFF2(src_buf, sz, dst_buf, &woff_sz);
         const char *ext_o = strrchr(filename, '.');
@@ -142,16 +149,18 @@ int main(int argc, const char *argv[]) {
         
         snprintf(dst_path, dst_path_len, "%s/%s.woff2", output, filestem);
 //        printf("dst_path: %s\n", dst_path);
-        FILE *dst = fopen(dst_path, "w");
+        FILE *dst = fopen(dst_path, "wb");
         if (!dst) {
           printf("%s\n", strerror(errno));
           return errno;
         }
         
-        for(size_t i = 0; i < woff_sz; i++) putc(src_buf[i], dst);
+        for(size_t i = 0; i < woff_sz; i++) putc(dst_buf[i], dst);
         
         fclose(dst);
         free(dst_path);
+        free(filestem);
+        free(dst_buf);
         free(src_buf);
         fclose(f);
         free(path);
